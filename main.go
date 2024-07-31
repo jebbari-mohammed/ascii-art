@@ -2,22 +2,22 @@ package main
 
 import (
 	"fmt"
-	"log"
 	"os"
 	"strings"
 )
 
 func main() {
-
 	args := os.Args[1:]
 	if len(args) != 1 {
-		log.Fatal("you have to write one argument")
+		fmt.Println("you have to write one argument")
+		return
 	}
 
 	// this is just to read the standard.txt file and check for the error
 	file, err := os.ReadFile("standard.txt")
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println(err)
+		return
 	}
 
 	// Split the file contents into individual lines
@@ -49,17 +49,12 @@ func main() {
 				fmt.Println("invalid input")
 				return
 			}
-
 		}
 	}
-	// this code just to avoid "\n" after 
-	if len(input)/2 == len(inputsplit)-1 && len(inputsplit[0]) == 0 && len(inputsplit[len(inputsplit)-1]) == 0 {
-		for i := 0; i < len(input)/2; i++ {
-			fmt.Println()
-		}
-		return
+	if allnewline(inputsplit) {
+		inputsplit = inputsplit[:len(inputsplit)-1]
 	}
- // this is just to print the table ascii-art
+	// this is just to print the table ascii-art
 	for _, str := range inputsplit {
 		if len(str) == 0 {
 			fmt.Println()
@@ -72,4 +67,13 @@ func main() {
 			fmt.Println()
 		}
 	}
+}
+
+func allnewline(str []string) bool {
+	for i := 0; i <= len(str)-1; i++ {
+		if str[i] != "" {
+			return false
+		}
+	}
+	return true
 }
